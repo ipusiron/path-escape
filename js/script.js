@@ -252,27 +252,36 @@ function initAccordions() {
 function initHelp() {
   const helpBtn = document.getElementById('help-btn');
   const helpModal = document.getElementById('help-modal');
-  if (!helpBtn || helpBtn.dataset.wired) return;
+  if (!helpBtn || !helpModal || helpBtn.dataset.wired) return;
   helpBtn.dataset.wired = '1';
   const helpClose = helpModal.querySelector('.help-close');
+  const content = helpModal.querySelector('.help-content');
+  function closeHelp() {
+    helpModal.classList.add('hidden');
+    document.body.style.overflow = '';
+    helpBtn.focus();
+  }
   helpBtn.addEventListener('click', () => {
     helpModal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
+    content.scrollTop = 0;
+    helpClose.focus();
   });
-  helpClose.addEventListener('click', () => {
-    helpModal.classList.add('hidden');
-    document.body.style.overflow = '';
-  });
+  helpClose.addEventListener('click', closeHelp);
   helpModal.addEventListener('click', (e) => {
-    if (e.target === helpModal) {
-      helpModal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
+    if (e.target === helpModal) closeHelp();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !helpModal.classList.contains('hidden')) {
-      helpModal.classList.add('hidden');
-      document.body.style.overflow = '';
+    if (helpModal.classList.contains('hidden')) return;
+    if (e.key === 'Escape') return closeHelp();
+    if (e.key !== 'Tab') return;
+    const items = content.querySelectorAll('button, a[href]');
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (!content.contains(document.activeElement) ||
+        document.activeElement === (e.shiftKey ? first : last)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
     }
   });
 }

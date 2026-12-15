@@ -493,6 +493,7 @@ footer a:hover{color:var(--accent-hover);text-decoration:underline}
 }
 
 .help-content {
+  overflow-wrap: anywhere;
   background: white;
   border-radius: var(--radius);
   max-width: 700px;
@@ -528,6 +529,7 @@ footer a:hover{color:var(--accent-hover);text-decoration:underline}
 }
 
 .help-content h2 {
+  padding-inline-end: 32px;
   margin: 0 0 24px;
   color: var(--text-primary);
   font-size: 1.5rem;
